@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Đăng nhập - IT Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+        <div class="container">
+            <img src="images/logo.png" alt="logo">
+            <span class="navbar-brand">IT Store</span>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainNav" aria-label="Mở/đóng menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div id="mainNav" class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+                </ul>
+
+                <form class="d-flex me-3" onsubmit="return false;">
+                    <input id="navSearch" type="search" class="form-control me-2" placeholder="Tìm sản phẩm...">
+                </form>
+
+                <div class="d-flex align-items-center">
+                    <button type="button" id="btnAuth" class="btn btn-outline-primary me-2">Đăng nhập</button>
+                    <a href="cart.html" class="btn btn-primary">
+                        Giỏ hàng (<span id="cartCount">0</span>)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="container my-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <div class="card p-3">
+                    <h5>Đăng nhập</h5>
+
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <input id="loginEmail" class="form-control" placeholder="Email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <input id="loginPass" type="password" class="form-control" placeholder="Mật khẩu" required>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="register.html">Chưa có tài khoản? Đăng ký</a>
+                            <button type="submit" class="btn btn-primary">Đăng nhập</button>
+                        </div>
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- JS FILES -->
+    <script src="js/products.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        document.getElementById("loginForm")
+                .addEventListener("submit", handleLoginForm);
+    </script>
+
+</body>
+</html>

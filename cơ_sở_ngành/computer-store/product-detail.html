@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Chi tiết sản phẩm - IT Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+        <div class="container">
+            <img src="images/logo.png" alt="logo">
+            <span class="navbar-brand">IT Store</span>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-label="Mở/đóng menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+                </ul>
+
+                <form class="d-flex me-3" onsubmit="return false;">
+                    <input id="navSearch" type="search" class="form-control me-2" placeholder="Tìm sản phẩm...">
+                </form>
+
+                <div class="d-flex align-items-center">
+                    <button id="btnAuth" class="btn btn-outline-primary me-2">Đăng nhập</button>
+                    <a class="btn btn-primary" href="cart.html">
+                        Giỏ hàng (<span id="cartCount">0</span>)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="container my-4" id="detailMain"></main>
+
+    <!-- SCRIPTS -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        function getParam(name) {
+            const url = new URL(location.href);
+            return url.searchParams.get(name);
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const id = Number(getParam("id") || 0);
+            const product = PRODUCTS.find(p => p.id === id);
+            const main = document.getElementById("detailMain");
+
+            if (!product) {
+                main.innerHTML = `
+                    <div class="p-4 bg-white rounded text-center">
+                        <h5 class="text-danger">Sản phẩm không tồn tại</h5>
+                    </div>`;
+                return;
+            }
+
+            main.innerHTML = `
+                <div class="card p-3">
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <img src="${product.image}" class="img-fluid rounded" alt="${product.name}">
+                        </div>
+
+                        <div class="col-md-7">
+                            <h3>${product.name}</h3>
+                            <div class="text-muted mb-2">${product.brand} • ${product.category}</div>
+                            <p class="small text-muted">${product.specs}</p>
+                            
+                            <p class="price fs-4 fw-bold text-danger">
+                                ${product.price.toLocaleString("vi-VN")} VNĐ
+                            </p>
+
+                            <div class="mb-3">
+                                <label class="form-label">Số lượng</label>
+                                <input id="qty" type="number" class="form-control w-25"
+                                       value="1" min="1">
+                            </div>
+
+                            <button id="btnAdd" class="btn btn-primary">Thêm vào giỏ</button>
+                            <a href="products.html" class="btn btn-outline-secondary ms-2">Quay lại</a>
+                        </div>
+                    </div>
+                </div>
+            `
+
+            document.getElementById("btnAdd").addEventListener("click", function () {
+                const qty = Number(document.getElementById("qty").value || 1);
+                addToCart(product.id, qty);
+            });
+        });
+    </script>
+</body>
+</html>

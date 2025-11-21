@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thanh toán - IT Store</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+        <div class="container">
+
+            <img src="images/logo.png" alt="Logo IT Store">
+
+            <span class="navbar-brand">IT Store</span>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-label="Mở/đóng menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+                </ul>
+
+                <form class="d-flex me-3" onsubmit="return false;">
+                    <input id="navSearch" class="form-control me-2" type="search" placeholder="Tìm sản phẩm..." />
+                </form>
+
+                <div class="d-flex align-items-center">
+                    <button id="btnAuth" type="button" class="btn btn-outline-primary me-2">Đăng nhập</button>
+                    <a href="cart.html" class="btn btn-primary">
+                        Giỏ hàng (<span id="cartCount">0</span>)
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container my-4">
+        <h4 class="mb-3">Thanh toán (giả lập)</h4>
+
+        <form id="checkoutForm" class="row g-3 needs-validation" novalidate>
+
+            <div class="col-md-6">
+                <label for="name" class="form-label">Họ và tên</label>
+                <input id="name" name="name" class="form-control"
+                       type="text" placeholder="Họ và tên" required />
+                <div class="invalid-feedback">Vui lòng nhập họ và tên.</div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="phone" class="form-label">Số điện thoại</label>
+                <input id="phone" name="phone"
+                       class="form-control" type="tel"
+                       placeholder="Số điện thoại (10 số)"
+                       pattern="^[0-9]{10}$" maxlength="10" required />
+                <div class="invalid-feedback">Số điện thoại không hợp lệ (10 chữ số).</div>
+            </div>
+
+            <div class="col-12">
+                <label for="address" class="form-label">Địa chỉ nhận hàng</label>
+                <input id="address" name="address"
+                       class="form-control"
+                       type="text" placeholder="Địa chỉ nhận hàng" required />
+                <div class="invalid-feedback">Vui lòng nhập địa chỉ nhận hàng.</div>
+            </div>
+
+            <div class="col-12">
+                <label for="method" class="form-label">Phương thức thanh toán</label>
+                <select id="method" name="method" class="form-select" required>
+                    <option value="" disabled selected>-- Chọn phương thức thanh toán --</option>
+                    <option value="cod">Thanh toán khi nhận hàng (COD)</option>
+                    <option value="bank">Chuyển khoản (giả lập)</option>
+                </select>
+                <div class="invalid-feedback">Vui lòng chọn phương thức thanh toán.</div>
+            </div>
+
+            <div class="col-12 text-end">
+                <button type="submit" class="btn btn-success">
+                    Hoàn tất đơn hàng (giả lập)
+                </button>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-4 py-3 bg-light">
+        <div class="container d-flex justify-content-between">
+            <div>© IT Store - Mẫu giao diện Front-end</div>
+            <div class="small text-muted">Thiết kế: Bootstrap 5</div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- VALIDATION SCRIPT -->
+    <script>
+        (() => {
+            const form = document.getElementById('checkoutForm');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                if (!form.checkValidity()) {
+                    form.classList.add('was-validated');
+                    return;
+                }
+
+                const data = {
+                    name: name.value.trim(),
+                    phone: phone.value.trim(),
+                    address: address.value.trim(),
+                    method: method.value
+                };
+
+                if (data.phone.length !== 10) {
+                    alert("Số điện thoại phải gồm đúng 10 chữ số");
+                    return;
+                }
+
+                const ok = typeof checkoutSimulate === "function"
+                    ? checkoutSimulate(data)
+                    : true;
+
+                if (ok) {
+                    alert("Đặt hàng thành công! Đang chuyển về trang chủ...");
+                    window.location.href = "index.html";
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>

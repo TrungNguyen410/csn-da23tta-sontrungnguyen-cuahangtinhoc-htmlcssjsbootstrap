@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>IT Store - Trang chủ</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+        <div class="container">
+
+            <img src="images/logo.png" alt="logo" class="logo-img">
+            
+            <span class="navbar-brand">IT Store</span>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div id="mainNav" class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+
+                </ul>
+
+                <form class="d-flex me-3" onsubmit="return false;">
+                    <input id="navSearch" type="search" class="form-control me-2"
+                           placeholder="Tìm sản phẩm...">
+                </form>
+
+                <div class="d-flex align-items-center">
+                    <button id="btnAuth" class="btn btn-outline-primary me-2">Đăng nhập</button>
+
+                    <a class="btn btn-primary" href="cart.html">
+                        Giỏ hàng ( <span id="cartCount">0</span> )
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container my-4">
+
+        <!-- HERO SECTION -->
+        <section class="hero d-flex align-items-center gap-3">
+            <div>
+                <h1>Thiết bị tin học cho mọi nhu cầu</h1>
+                <p class="text-muted">
+                    Laptop, PC, linh kiện, chuột, bàn phím và phụ kiện — chọn mua dễ dàng, giao hàng nhanh.
+                </p>
+                <a href="products.html" class="btn btn-primary">Xem sản phẩm</a>
+            </div>
+
+            <div class="ms-auto d-none d-md-block" >
+                <img src="images/laptop-dell.svg" alt="hero" class="img-fluid rounded">
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="mt-4">
+            <h4>Sản phẩm nổi bật</h4>
+
+            <div id="homeGrid" class="row g-3 mt-2"></div>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-4 py-3 bg-light">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>© IT Store - Mẫu giao diện Front-end</div>
+            <div class="small text-muted">Thiết kế: Bootstrap 5</div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const grid = document.getElementById("homeGrid");
+
+            PRODUCTS.slice(0, 6).forEach(p => {
+                const col = document.createElement("div");
+                col.className = "col-md-4";
+
+                col.innerHTML =
+                    `<div class="card product-card h-100">
+                        <img src="${p.image}" class="card-img-top" alt="${p.name}">
+                        <div class="card-body">
+                            <h6>${p.name}</h6>
+                            <div class="small text-muted">${p.brand}</div>
+                            <div class="price">${p.price.toLocaleString('vi-VN')} VNĐ</div>
+
+                            <div class="mt-2">
+                                <a href="product-detail.html?id=${p.id}" class="btn btn-sm btn-outline-primary">Xem</a>
+                                <button type="button" class="btn btn-sm btn-primary"
+                                    onclick="addToCart(${p.id}, 1)">
+                                    Thêm
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+
+                grid.appendChild(col);
+            });
+        });
+    </script>
+
+</body>
+</html>

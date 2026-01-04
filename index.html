@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>IT Store - Trang chủ</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+        <div class="container">
+
+            <img src="images/logo.png" alt="logo" class="logo-img">
+            
+            <span class="navbar-brand">IT Store</span>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div id="mainNav" class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+
+                </ul>
+
+                <form class="d-flex me-3" onsubmit="return false;">
+                    <input id="navSearch" type="search" class="form-control me-2"
+                           placeholder="Tìm sản phẩm...">
+                </form>
+
+                <div class="d-flex align-items-center">
+                    <div id="authSection" class="d-flex align-items-center me-2"></div>
+
+                    <a class="btn btn-primary" href="cart.html">
+                        Giỏ hàng ( <span id="cartCount">0</span> )
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container my-4">
+        <!-- =============================== -->
+<!-- 🚀 BANNER TRANG CHỦ (SLIDER) -->
+<!-- =============================== -->
+<section id="topBanner" class="position-relative mb-4">
+
+    <div class="banner-slide active">
+        <img src="images/banner1.png" class="w-100 rounded" alt="banner">
+    </div>
+
+    <div class="banner-slide">
+        <img src="images/banner2.png" class="w-100 rounded" alt="banner">
+    </div>
+
+    <div class="banner-slide">
+        <img src="images/banner3.png" class="w-100 rounded" alt="banner">
+    </div>
+
+    <!-- Nút điều hướng -->
+    <button class="banner-nav left" onclick="prevBanner()">&#10094;</button>
+    <button class="banner-nav right" onclick="nextBanner()">&#10095;</button>
+
+    <!-- Chấm nhỏ dưới banner -->
+    <div id="bannerDots" class="banner-dots"></div>
+</section>
+
+
+        <!-- HERO SECTION -->
+        <section class="hero d-flex align-items-center gap-3">
+            <div>
+                <h1>Thiết bị tin học cho mọi nhu cầu</h1>
+                <p class="text-muted">
+                    Laptop, PC, linh kiện, chuột, bàn phím và phụ kiện — chọn mua dễ dàng, giao hàng nhanh.
+                </p>
+                <a href="products.html" class="btn btn-primary">Xem sản phẩm</a>
+            </div>
+
+            <div class="ms-auto d-none d-md-block">
+                <img src="images/banner4.png" alt="hero" class="img-fluid rounded">
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="mt-4">
+            <h4>Sản phẩm nổi bật</h4>
+
+            <div class="d-flex align-items-center justify-content-between mt-2">
+                <button id="prevBtn" class="btn btn-outline-secondary">&lt;</button>
+                <div id="homeGrid" class="row g-3 flex-nowrap overflow-hidden" style="width: 100%;"></div>
+                <button id="nextBtn" class="btn btn-outline-secondary">&gt;</button>
+            </div>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 🚀 SẢN PHẨM GIẢM GIÁ (NEW) -->
+        <!-- =============================== -->
+        <section class="mt-5">
+            <h4>Sản phẩm giảm giá</h4>
+
+            <div class="d-flex align-items-center justify-content-between mt-2">
+                <button id="salePrev" class="btn btn-outline-danger">&lt;</button>
+                <div id="saleGrid" class="row g-3 flex-nowrap overflow-hidden" style="width: 100%;"></div>
+                <button id="saleNext" class="btn btn-outline-danger">&gt;</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-5 pt-4 pb-3 bg-dark text-light"> 
+    <div class="container">
+        <div class="row">
+
+            <!-- GIỚI THIỆU -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">IT Store</h5>
+                <p>
+                    IT Store là cửa hàng chuyên cung cấp laptop, PC, linh kiện và phụ kiện công nghệ
+                    uy tín - chất lượng - giá tốt. Cam kết sản phẩm chính hãng 100%.
+                </p>
+            </div>
+
+            <!-- LIÊN HỆ -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">Liên hệ</h5>
+                <p class="mb-1"><strong>Địa chỉ:</strong> đường Trần Văn Giàu, Phường 5, Trà Vinh, Việt Nam</p>
+                <p class="mb-1"><strong>Điện thoại:</strong> 0918 550 811</p>
+                <p class="mb-1"><strong>Email:</strong> itstore@gmail.com</p>
+
+                <div class="mt-2 d-flex gap-3">
+                    <a href="https://www.facebook.com/trung.nguyen.592626" class="text-light fs-4"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.youtube.com/@nguyentrung813" class="text-light fs-4"><i class="bi bi-youtube"></i></a>
+                    <a href="https://www.instagram.com/strnguyen40/" class="text-light fs-4"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- CHÍNH SÁCH -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">Hỗ trợ khách hàng</h5>
+                <ul class="list-unstyled">
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalBaoHanh">Chính sách bảo hành</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalDoiTra">Chính sách đổi trả</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalGiaoHang">Chính sách giao hàng</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalThanhToan">Hướng dẫn thanh toán</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalFAQ">Câu hỏi thường gặp (FAQ)</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary">
+    </div>
+</footer>
+
+<!-- Modal Chính sách bảo hành -->
+<div class="modal fade" id="modalBaoHanh" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách bảo hành</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Sản phẩm chính hãng 100%, bảo hành theo tiêu chuẩn nhà sản xuất.</p>
+        <p>• Thời gian bảo hành: Laptop (12-24 tháng), Linh kiện (12 tháng), Phụ kiện (6-12 tháng).</p>
+        <p>• Không bảo hành: rơi vỡ, vào nước, cháy nổ, tự ý sửa chữa.</p>
+        <p>• Thời gian xử lý bảo hành: 3-14 ngày.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Chính sách đổi trả -->
+<div class="modal fade" id="modalDoiTra" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách đổi trả</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Đổi trả trong vòng 7 ngày kể từ ngày mua.</p>
+        <p>• Sản phẩm còn nguyên hộp, tem và phụ kiện.</p>
+        <p>• Không đổi trả nếu sản phẩm trầy xước, móp méo, hư hỏng do người dùng.</p>
+        <p>• Quy trình: kiểm tra - xác nhận - đổi sản phẩm hoặc hoàn tiền.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Chính sách giao hàng -->
+<div class="modal fade" id="modalGiaoHang" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách giao hàng</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Giao hàng toàn quốc.</p>
+        <p>• Thời gian: Nội thành (1-2 ngày), ngoại tỉnh (2-5 ngày).</p>
+        <p>• Miễn phí giao hàng với đơn từ 500.000đ.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Hướng dẫn thanh toán -->
+<div class="modal fade" id="modalThanhToan" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Hướng dẫn thanh toán</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Thanh toán khi nhận hàng (COD).</p>
+        <p>• Chuyển khoản ngân hàng.</p>
+        <p>• Thanh toán qua ví điện tử (Momo, ZaloPay).</p>
+        <p>• Thanh toán bằng thẻ VISA/MasterCard.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal FAQ -->
+<div class="modal fade" id="modalFAQ" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Câu hỏi thường gặp (FAQ)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>1. Có được kiểm tra hàng trước khi nhận không?</strong><br>Có.</p>
+        <p><strong>2. Sản phẩm có chính hãng không?</strong><br>100% chính hãng.</p>
+        <p><strong>3. Bảo hành ở đâu?</strong><br>Tại hãng hoặc tại IT Store.</p>
+        <p><strong>4. Làm sao để đặt hàng?</strong><br>Thêm sản phẩm vào giỏ và thanh toán.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <!-- SCRIPTS -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- =============================== -->
+    <!-- 🚀 SCRIPT SẢN PHẨM NỔI BẬT + GIẢM GIÁ -->
+    <!-- =============================== -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            /* --------------------------
+                SẢN PHẨM NỔI BẬT
+            -------------------------- */
+            const grid = document.getElementById("homeGrid");
+            let ALL_PRODUCTS = JSON.parse(localStorage.getItem("productsData")) || PRODUCTS;
+            const featured = ALL_PRODUCTS.filter(p => p.featured === true);
+
+            let start = 0;
+            const perPage = 4;
+
+            function renderHome() {
+                grid.innerHTML = "";
+                const visible = featured.slice(start, start + perPage);
+
+                visible.forEach(p => {
+                    const col = document.createElement("div");
+                    col.className = "col-md-3";
+                    col.innerHTML = `
+                        <div class="card product-card h-100">
+                            <img src="${p.image}" class="card-img-top" alt="${p.name}">
+                            <div class="card-body">
+                                <h6>${p.name}</h6>
+                                <div class="small text-muted">${p.brand}</div>
+                                <div class="price">${p.price.toLocaleString('vi-VN')} VNĐ</div>
+                                <div class="small mt-1">
+                                ${
+                                p.stock > 0
+                                ? `<span class="text-success">Còn ${p.stock} sản phẩm</span>`
+                                : `<span class="text-danger">Hết hàng</span>`
+                                }
+                                </div>
+
+                                <div class="mt-2">
+                                    <a href="product-detail.html?id=${p.id}" class="btn btn-sm btn-outline-primary">Xem</a>
+                                    <button type="button" class="btn btn-sm btn-primary"
+                                    ${p.stock <= 0 ? "disabled" : ""}
+                                    onclick="addToCart('${p.id}', 1)">Mua</button>
+
+                                </div>
+                            </div>
+                        </div>`;
+                    grid.appendChild(col);
+                });
+            }
+
+            document.getElementById("prevBtn").addEventListener("click", () => {
+                if (start - perPage >= 0) start -= perPage;
+                renderHome();
+            });
+
+            document.getElementById("nextBtn").addEventListener("click", () => {
+                if (start + perPage < featured.length) start += perPage;
+                renderHome();
+            });
+
+            renderHome();
+
+
+          /* --------------------------
+    SẢN PHẨM GIẢM GIÁ
+-------------------------- */
+const saleGrid = document.getElementById("saleGrid");
+const saleProducts = ALL_PRODUCTS.filter(p => p.sale === true);
+
+
+let saleStart = 0;
+
+function renderSale() {
+    saleGrid.innerHTML = "";
+    const visibleSale = saleProducts.slice(saleStart, saleStart + perPage);
+
+    visibleSale.forEach(p => {
+
+        // 👉 TÍNH GIÁ SAU KHI GIẢM
+        const newPrice = Math.round(p.price * (100 - p.discount) / 100);
+
+        const col = document.createElement("div");
+        col.className = "col-md-3";
+
+        col.innerHTML = `
+            <div class="card product-card h-100 border-danger">
+
+                <div class="position-relative">
+                    <img src="${p.image}" class="card-img-top" alt="${p.name}">
+
+                    <!-- BADGE % GIẢM GIÁ -->
+                    ${p.discount ? `
+                        <span class="badge bg-danger position-absolute top-0 start-0 m-2">
+                            -${p.discount}%
+                        </span>
+                    ` : ``}
+                </div>
+
+                <div class="card-body">
+                    <h6 class="text-danger fw-bold">${p.name}</h6>
+                    <div class="small text-muted">${p.brand}</div>
+
+                    <!-- GIÁ MỚI / GIÁ CŨ -->
+                    <div class="mt-1">
+                        <span class="text-danger fw-bold">
+                            ${newPrice.toLocaleString('vi-VN')} VNĐ
+                        </span>
+
+                        <span class="text-muted text-decoration-line-through ms-2">
+                            ${p.price.toLocaleString('vi-VN')} VNĐ
+                        </span>
+                    </div>
+
+                <div class="small mt-1">
+                    ${
+                    p.stock > 0
+                    ? `<span class="text-success">Còn ${p.stock} sản phẩm</span>`
+                    : `<span class="text-danger">Hết hàng</span>`
+                    }
+                </div>
+
+    <div class="mt-2">
+    <a href="product-detail.html?id=${p.id}" class="btn btn-sm btn-outline-danger">Xem</a>
+    <button type="button" class="btn btn-sm btn-danger"
+        ${p.stock <= 0 ? "disabled" : ""}
+        onclick="addToCart('${p.id}', 1)">Mua</button>
+    </div>
+
+                </div>
+
+            </div>`;
+        saleGrid.appendChild(col);
+    });
+}
+
+document.getElementById("salePrev").addEventListener("click", () => {
+    if (saleStart - perPage >= 0) saleStart -= perPage;
+    renderSale();
+});
+
+document.getElementById("saleNext").addEventListener("click", () => {
+    if (saleStart + perPage < saleProducts.length) saleStart += perPage;
+    renderSale();
+});
+
+renderSale();
+
+        });
+
+
+
+//banner    
+let slideIndex = 0;
+showBanner(slideIndex);
+
+function showBanner(n) {
+    let slides = document.querySelectorAll(".banner-slide");
+    let dots = document.querySelectorAll(".banner-dots span");
+
+    slides.forEach(s => s.style.display = "none");
+
+    slides[n].style.display = "block";
+
+    // Nếu chưa có dots thì bỏ qua
+    if (dots.length > 0) {
+        dots.forEach(d => d.classList.remove("active"));
+        dots[n].classList.add("active");
+    }
+}
+
+
+function nextBanner() {
+    slideIndex = (slideIndex + 1) % document.querySelectorAll(".banner-slide").length;
+    showBanner(slideIndex);
+}
+
+function prevBanner() {
+    slideIndex = (slideIndex - 1 + document.querySelectorAll(".banner-slide").length) % document.querySelectorAll(".banner-slide").length;
+    showBanner(slideIndex);
+}
+
+// Tạo dots tự động
+window.addEventListener("DOMContentLoaded", () => {
+    const slideCount = document.querySelectorAll(".banner-slide").length;
+    const dotContainer = document.getElementById("bannerDots");
+
+    for (let i = 0; i < slideCount; i++) {
+        const dot = document.createElement("span");
+        dot.onclick = () => { slideIndex = i; showBanner(slideIndex); };
+        dotContainer.appendChild(dot);
+    }
+
+    showBanner(0);
+
+    setInterval(() => nextBanner(), 4000);
+});
+
+    </script>
+<!-- Bootstrap JS (bắt buộc để modal hoạt động) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

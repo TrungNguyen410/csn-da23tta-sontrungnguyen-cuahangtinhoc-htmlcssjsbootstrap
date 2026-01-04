@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sản phẩm - IT Store</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+        <div class="container">
+            <img src="images/logo.png" alt="IT Store logo">
+
+            <span class="navbar-brand">IT Store</span>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-label="Mở/Đóng menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+                </ul>
+
+                <form class="d-flex me-3" onsubmit="return false;">
+                    <input type="search" class="form-control me-2" id="navSearch"
+                        placeholder="Tìm sản phẩm..." aria-label="Tìm kiếm sản phẩm" />
+                </form>
+
+                <div class="d-flex align-items-center">
+                   <div id="authSection" class="d-flex align-items-center me-2"></div>
+
+                    <a class="btn btn-primary" href="cart.html" aria-label="Xem giỏ hàng">
+                        Giỏ hàng (<span id="cartCount">0</span>)
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="container my-4">
+
+        <div class="row g-3">
+
+            <!-- SIDEBAR FILTER -->
+            <aside class="col-lg-3">
+                <div class="filter-box p-3 bg-white rounded">
+
+                    <h5>Bộ lọc</h5>
+
+                    <div class="mb-2">
+                        <input type="text" id="filterName" class="form-control" placeholder="Tìm theo tên"
+                            aria-label="Lọc theo tên sản phẩm" />
+                    </div>
+
+                    <div class="mb-2">
+                        <select id="filterCategory" class="form-select" aria-label="Lọc theo danh mục">
+                            <option value="all">Tất cả</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <select id="filterBrand" class="form-select" aria-label="Lọc theo thương hiệu">
+                            <option value="all">Tất cả</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="filterMaxPrice">Mức giá (VNĐ)</label>
+                        <input type="range" class="form-range" id="filterMaxPrice"
+                            min="0" max="60000000" step="5000000" />
+                        <div class="small text-muted" id="priceRangeLabel">Tất cả</div>
+                    </div>
+
+                    <div>
+                        <button id="btnResetFilters" class="btn btn-outline-secondary w-100">Đặt lại</button>
+                    </div>
+
+                </div>
+            </aside>
+            <!-- PRODUCT LIST -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4>Danh sách sản phẩm</h4>
+                </div>
+
+                <div id="productsGrid" class="row g-3"></div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- JS -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+
+
+    <!-- FILTER & RENDER SCRIPT -->
+    <script>
+
+        let ALL_PRODUCTS = JSON.parse(localStorage.getItem("productsData")) || PRODUCTS;
+        let filtered = [...ALL_PRODUCTS];
+        function getCategories() {
+    let cats = JSON.parse(localStorage.getItem("categoriesData"));
+
+    if (!Array.isArray(cats) || cats.length === 0) {
+        cats = ["LapTop", "PC", "Phụ kiện"];
+    }
+
+    return cats;
+}
+
+function renderCategoryFilter() {
+    const select = document.getElementById("filterCategory");
+    if (!select) return;
+
+    const cats = getCategories();
+
+    select.innerHTML = `<option value="all">Tất cả</option>`;
+
+    cats.forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        select.appendChild(opt);
+    });
+}
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+
+            // Tạo danh sách thương hiệu
+            renderCategoryFilter();
+            const brands = [...new Set(ALL_PRODUCTS.map(p => p.brand))].sort();
+            const brandSelect = document.getElementById('filterBrand');
+            brands.forEach(b => {
+                const opt = document.createElement('option');
+                opt.value = b;
+                opt.textContent = b;
+                brandSelect.appendChild(opt);
+            });
+
+            // Hiển thị label giá
+            const priceInput = document.getElementById('filterMaxPrice');
+            priceInput.value = 0;
+            document.getElementById('priceRangeLabel').textContent = "Tất cả";
+            priceInput.addEventListener('input', e => {
+                const val = Number(e.target.value);
+                let label = "Tất cả";
+                if (val > 0) {
+                    const min = Math.max(0, val - 5000000);
+                    label = `${min.toLocaleString('vi-VN')} - ${val.toLocaleString('vi-VN')} VNĐ`;
+                }
+                document.getElementById('priceRangeLabel').textContent = label;
+                applyFilters();
+            });
+
+            // Nhận từ ô search NAVBAR
+            const savedQ = localStorage.getItem("search_query");
+            if (savedQ) {
+                document.getElementById('filterName').value = savedQ;
+                localStorage.removeItem("search_query");
+            }
+
+            renderProducts();
+
+            // ==================
+            //  Sự kiện lọc
+            // ==================
+            document.getElementById('filterName').addEventListener('input', applyFilters);
+            document.getElementById('filterCategory').addEventListener('change', applyFilters);
+            document.getElementById('filterBrand').addEventListener('change', applyFilters);
+
+
+
+            // Reset
+            document.getElementById('btnResetFilters').addEventListener('click', () => {
+                document.getElementById('filterName').value = "";
+                document.getElementById('filterCategory').value = "all";
+                document.getElementById('filterBrand').value = "all";
+                document.getElementById('filterMaxPrice').value = 0;
+                document.getElementById('priceRangeLabel').textContent = "Tất cả";
+
+                applyFilters();
+            });
+        });
+
+        function applyFilters() {
+    const name = document.getElementById('filterName').value.toLowerCase();
+    const cat = document.getElementById('filterCategory').value;
+    const brand = document.getElementById('filterBrand').value;
+    const maxPrice = Number(document.getElementById('filterMaxPrice').value);
+
+    filtered = ALL_PRODUCTS.filter(p => {
+        // Name filter
+        const nameMatch = p.name.toLowerCase().includes(name) || (p.specs||"").toLowerCase().includes(name);
+
+        // Category filter
+        let catMatch = cat === "all";
+        if (cat !== "all") {
+            // Hỗ trợ cả sản phẩm cũ có category chi tiết
+            catMatch = cat === "all" || p.category === cat;
+        }
+
+        // Brand filter
+        const brandMatch = brand === "all" || p.brand?.toLowerCase().includes(brand.toLowerCase());
+
+        // Price filter
+        let priceMatch = true;
+        if (maxPrice > 0) {
+            const minPrice = Math.max(0, maxPrice - 5000000);
+            priceMatch = p.price > minPrice && p.price <= maxPrice;
+        }
+
+        return nameMatch && catMatch && brandMatch && priceMatch;
+    });
+
+    renderProducts();
+}
+
+
+        function narrowAndSort() {
+            const sort = document.getElementById('sortBy').value;
+
+            if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
+            else if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
+            else if (sort === "name-asc") filtered.sort((a, b) => a.name.localeCompare(b.name));
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = "";
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-12">
+                        <div class="p-4 bg-white rounded text-center">Không có sản phẩm phù hợp.</div>
+                    </div>`;
+                return;
+            }
+
+            filtered.forEach(p => {
+                const col = document.createElement("div");
+                col.className = "col-md-6 col-lg-4";
+
+                const stock = Number(p.stock || 0);
+                const outOfStock = stock <= 0;
+
+                col.innerHTML = `
+                <div class="card product-card h-100">
+                    <img src="${p.image}" class="card-img-top" alt="${p.name}">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title">${p.name}</h6>
+                        <div class="mb-2 small text-muted">
+                            ${p.category} • <span class="badge bg-light text-primary">${p.brand}</span>
+                        </div>
+                        <p class="mb-2 flex-grow-1 small text-muted">${p.specs}</p>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="price">${p.price.toLocaleString('vi-VN')} VNĐ</div>
+                            <div class="small mt-1 ${
+                                outOfStock ? 'text-danger fw-bold' : 'text-success'
+                                }">
+                                ${outOfStock ? 'Hết hàng' : `Còn ${stock} sản phẩm`}
+                            </div>
+                        </div>
+
+
+                            <div>
+                                <a class="btn btn-sm btn-outline-primary" href="product-detail.html?id=${p.id}">
+                                    Xem
+                                </a>
+                                <button type="button"
+                                class="btn btn-sm ${outOfStock ? 'btn-secondary' : 'btn-danger'}"
+                                ${outOfStock ? 'disabled' : ''}
+                                onclick="addToCart('${p.id}', 1)">
+                                ${outOfStock ? 'Hết hàng' : 'Mua'}
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+
+                grid.appendChild(col);
+            });
+        }
+    </script>
+<!-- FOOTER -->
+<footer class="mt-5 pt-4 pb-3 bg-dark text-light"> 
+    <div class="container">
+        <div class="row">
+
+            <!-- GIỚI THIỆU -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">IT Store</h5>
+                <p>
+                    IT Store là cửa hàng chuyên cung cấp laptop, PC, linh kiện và phụ kiện công nghệ
+                    uy tín - chất lượng - giá tốt. Cam kết sản phẩm chính hãng 100%.
+                </p>
+            </div>
+
+            <!-- LIÊN HỆ -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">Liên hệ</h5>
+                <p class="mb-1"><strong>Địa chỉ:</strong> đường Trần Văn Giàu, Phường 5, Trà Vinh, Việt Nam</p>
+                <p class="mb-1"><strong>Điện thoại:</strong> 0918 550 811</p>
+                <p class="mb-1"><strong>Email:</strong> itstore@gmail.com</p>
+                <div class="mt-2 d-flex gap-3">
+                    <a href="https://www.facebook.com/trung.nguyen.592626" class="text-light fs-4"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.youtube.com/@nguyentrung813" class="text-light fs-4"><i class="bi bi-youtube"></i></a>
+                    <a href="https://www.instagram.com/strnguyen40/" class="text-light fs-4"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- CHÍNH SÁCH -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">Hỗ trợ khách hàng</h5>
+                <ul class="list-unstyled">
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalBaoHanh">Chính sách bảo hành</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalDoiTra">Chính sách đổi trả</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalGiaoHang">Chính sách giao hàng</a></li>
+                    <li><a class="text-light text-decoration-none" href="" data-bs-toggle="modal" data-bs-target="#modalThanhToan">Hướng dẫn thanh toán</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalFAQ">Câu hỏi thường gặp (FAQ)</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary">
+    </div>
+</footer>
+
+<!-- Modal Chính sách bảo hành -->
+<div class="modal fade" id="modalBaoHanh" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách bảo hành</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Sản phẩm chính hãng 100%, bảo hành theo tiêu chuẩn nhà sản xuất.</p>
+        <p>• Thời gian bảo hành: Laptop (12-24 tháng), Linh kiện (12 tháng), Phụ kiện (6-12 tháng).</p>
+        <p>• Không bảo hành: rơi vỡ, vào nước, cháy nổ, tự ý sửa chữa.</p>
+        <p>• Thời gian xử lý bảo hành: 3-14 ngày.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Chính sách đổi trả -->
+<div class="modal fade" id="modalDoiTra" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách đổi trả</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Đổi trả trong vòng 7 ngày kể từ ngày mua.</p>
+        <p>• Sản phẩm còn nguyên hộp, tem và phụ kiện.</p>
+        <p>• Không đổi trả nếu sản phẩm trầy xước, móp méo, hư hỏng do người dùng.</p>
+        <p>• Quy trình: kiểm tra - xác nhận - đổi sản phẩm hoặc hoàn tiền.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Chính sách giao hàng -->
+<div class="modal fade" id="modalGiaoHang" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách giao hàng</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Giao hàng toàn quốc.</p>
+        <p>• Thời gian: Nội thành (1-2 ngày), ngoại tỉnh (2-5 ngày).</p>
+        <p>• Miễn phí giao hàng với đơn từ 500.000đ.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Hướng dẫn thanh toán -->
+<div class="modal fade" id="modalThanhToan" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Hướng dẫn thanh toán</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Thanh toán khi nhận hàng (COD).</p>
+        <p>• Chuyển khoản ngân hàng.</p>
+        <p>• Thanh toán qua ví điện tử (Momo, ZaloPay).</p>
+        <p>• Thanh toán bằng thẻ VISA/MasterCard.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal FAQ -->
+<div class="modal fade" id="modalFAQ" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Câu hỏi thường gặp (FAQ)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>1. Có được kiểm tra hàng trước khi nhận không?</strong><br>Có.</p>
+        <p><strong>2. Sản phẩm có chính hãng không?</strong><br>100% chính hãng.</p>
+        <p><strong>3. Bảo hành ở đâu?</strong><br>Tại hãng hoặc tại IT Store.</p>
+        <p><strong>4. Làm sao để đặt hàng?</strong><br>Thêm sản phẩm vào giỏ và thanh toán.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

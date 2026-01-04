@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thanh toán - IT Store</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+        <div class="container">
+
+            <img src="images/logo.png" alt="Logo IT Store">
+
+            <span class="navbar-brand">IT Store</span>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-label="Mở/đóng menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+                </ul>
+
+                <form class="d-flex me-3" onsubmit="return false;">
+                    <input id="navSearch" class="form-control me-2" type="search" placeholder="Tìm sản phẩm..." />
+                </form>
+
+                <div class="d-flex align-items-center">
+                    <div id="authSection" class="d-flex align-items-center me-2"></div>
+                    <a href="cart.html" class="btn btn-primary">
+                        Giỏ hàng (<span id="cartCount">0</span>)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container my-4">
+
+        <h4 class="mb-3">Thanh toán </h4>
+
+        <!-- DANH SÁCH SẢN PHẨM TRONG GIỎ HÀNG -->
+        <div id="cartList" class="mb-4"></div>
+
+        <!-- FORM THANH TOÁN -->
+        <form id="checkoutForm" class="row g-3 needs-validation" novalidate>
+
+            <div class="col-md-6">
+                <label for="name" class="form-label">Họ và tên</label>
+                <input id="name" name="name" class="form-control"
+                       type="text" placeholder="Họ và tên" required />
+                <div class="invalid-feedback">Vui lòng nhập họ và tên.</div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="phone" class="form-label">Số điện thoại</label>
+                <input id="phone" name="phone"
+                       class="form-control" type="tel"
+                       placeholder="Số điện thoại (10 số, bắt đầu bằng 0)"
+                       pattern="^0[0-9]{9}$" maxlength="10" required />
+                <div class="invalid-feedback">Số điện thoại phải gồm 10 số và bắt đầu bằng 0.</div>
+            </div>
+
+            <div class="col-12">
+                <label for="address" class="form-label">Địa chỉ nhận hàng</label>
+                <input id="address" name="address"
+                       class="form-control"
+                       type="text" placeholder="Địa chỉ nhận hàng" required />
+                <div class="invalid-feedback">Vui lòng nhập địa chỉ nhận hàng.</div>
+            </div>
+
+            <div class="col-12">
+                <label for="method" class="form-label">Phương thức thanh toán</label>
+                <select id="method" name="method" class="form-select" required>
+                    <option value="" disabled selected>-- Chọn phương thức thanh toán --</option>
+                    <option value="cod">Thanh toán khi nhận hàng (COD)</option>
+                    <option value="bank">Chuyển khoản qua stk ngân hàng</option>
+                    <option value="qr">Chuyển khoản qua QR Code</option>
+                </select>
+                <div class="invalid-feedback">Vui lòng chọn phương thức thanh toán.</div>
+            </div>
+
+            <div id="qrSection" class="col-12 d-none">
+    <div class="card p-3 text-center">
+
+        <h5 id="paymentTitle">Quét mã QR để thanh toán</h5>
+
+        <img id="qrImage"
+             
+             class="img-fluid mx-auto d-block d-none"
+             style="max-width:220px">
+
+        <div id="bankInfo" class="text-start d-none mt-3">
+            <p><b>Ngân hàng:</b> MB BANK</p>
+            <p><b>Số tài khoản:</b> 0960007608888</p>
+            <p><b>Chủ tài khoản:</b> SON TRUNG NGUYEN</p>
+        </div>
+
+        <p class="mt-3">
+            <b>Số tiền:</b>
+            <span id="qrAmount">0 đ</span>
+        </p>
+
+        <p>
+            <b>Nội dung chuyển khoản:</b> ITSTORE
+        </p>
+
+        </div>
+        </div>
+
+
+
+            <div class="card mt-3 p-3 d-none">
+            <h4>Tổng thanh toán</h4>
+            <hr>
+            <h5><b id="totalPrice" style="color:rgb(131, 11, 11); font-size:22px">0 đ</b></h5>
+            </div>
+
+
+
+            <div class="col-12 text-end">
+                <button type="submit" class="btn btn-success">
+                    Hoàn tất đơn hàng 
+                </button>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-5 pt-4 pb-3 bg-dark text-light"> 
+    <div class="container">
+        <div class="row">
+
+            <!-- GIỚI THIỆU -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">IT Store</h5>
+                <p>
+                    IT Store là cửa hàng chuyên cung cấp laptop, PC, linh kiện và phụ kiện công nghệ
+                    uy tín - chất lượng - giá tốt. Cam kết sản phẩm chính hãng 100%.
+                </p>
+            </div>
+
+            <!-- LIÊN HỆ -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">Liên hệ</h5>
+                <p class="mb-1"><strong>Địa chỉ:</strong> đường Trần Văn Giàu, Phường 5, Trà Vinh, Việt Nam</p>
+                <p class="mb-1"><strong>Điện thoại:</strong> 0918 550 811</p>
+                <p class="mb-1"><strong>Email:</strong> itstore@gmail.com</p>
+
+                <div class="mt-2 d-flex gap-3">
+                    <a href="https://www.facebook.com/trung.nguyen.592626" class="text-light fs-4"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.youtube.com/@nguyentrung813" class="text-light fs-4"><i class="bi bi-youtube"></i></a>
+                    <a href="https://www.instagram.com/strnguyen40/" class="text-light fs-4"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- CHÍNH SÁCH -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">Hỗ trợ khách hàng</h5>
+                <ul class="list-unstyled">
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalBaoHanh">Chính sách bảo hành</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalDoiTra">Chính sách đổi trả</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalGiaoHang">Chính sách giao hàng</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalThanhToan">Hướng dẫn thanh toán</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalFAQ">Câu hỏi thường gặp (FAQ)</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary">
+    </div>
+</footer>
+
+<!-- Modal Chính sách bảo hành -->
+<div class="modal fade" id="modalBaoHanh" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách bảo hành</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Sản phẩm chính hãng 100%, bảo hành theo tiêu chuẩn nhà sản xuất.</p>
+        <p>• Thời gian bảo hành: Laptop (12-24 tháng), Linh kiện (12 tháng), Phụ kiện (6-12 tháng).</p>
+        <p>• Không bảo hành: rơi vỡ, vào nước, cháy nổ, tự ý sửa chữa.</p>
+        <p>• Thời gian xử lý bảo hành: 3-14 ngày.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Chính sách đổi trả -->
+<div class="modal fade" id="modalDoiTra" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách đổi trả</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Đổi trả trong vòng 7 ngày kể từ ngày mua.</p>
+        <p>• Sản phẩm còn nguyên hộp, tem và phụ kiện.</p>
+        <p>• Không đổi trả nếu sản phẩm trầy xước, móp méo, hư hỏng do người dùng.</p>
+        <p>• Quy trình: kiểm tra - xác nhận - đổi sản phẩm hoặc hoàn tiền.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Chính sách giao hàng -->
+<div class="modal fade" id="modalGiaoHang" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách giao hàng</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Giao hàng toàn quốc.</p>
+        <p>• Thời gian: Nội thành (1-2 ngày), ngoại tỉnh (2-5 ngày).</p>
+        <p>• Miễn phí giao hàng với đơn từ 500.000đ.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Hướng dẫn thanh toán -->
+<div class="modal fade" id="modalThanhToan" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Hướng dẫn thanh toán</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Thanh toán khi nhận hàng (COD).</p>
+        <p>• Chuyển khoản ngân hàng.</p>
+        <p>• Thanh toán qua ví điện tử (Momo, ZaloPay).</p>
+        <p>• Thanh toán bằng thẻ VISA/MasterCard.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal FAQ -->
+<div class="modal fade" id="modalFAQ" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Câu hỏi thường gặp (FAQ)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>1. Có được kiểm tra hàng trước khi nhận không?</strong><br>Có.</p>
+        <p><strong>2. Sản phẩm có chính hãng không?</strong><br>100% chính hãng.</p>
+        <p><strong>3. Bảo hành ở đâu?</strong><br>Tại hãng hoặc tại IT Store.</p>
+        <p><strong>4. Làm sao để đặt hàng?</strong><br>Thêm sản phẩm vào giỏ và thanh toán.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+     <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- SCRIPT THANH TOÁN -->
+   <script>
+    (() => {
+
+        //Đăng nhập trước khi thanh toán
+        const currentUser = localStorage.getItem("it_current");
+
+        if (!currentUser) {
+        alert("Vui lòng đăng nhập để tiếp tục thanh toán!");
+        window.location.href = "login.html";
+        return;
+        }
+
+        /* ============================
+   LOAD THÔNG TIN USER → FORM
+============================ */
+/* ================= LOAD USER INFO ================= */
+const email = localStorage.getItem("it_current");
+const users = JSON.parse(localStorage.getItem("it_users") || "{}");
+const user = users[email];
+
+if (user) {
+    document.getElementById("name").value = user.name || "";
+    document.getElementById("phone").value = user.phone || "";
+    document.getElementById("address").value = user.address || "";
+}
+
+
+    /* ============================
+       1. LẤY GIỎ HÀNG ĐÚNG CHUẨN
+    ============================ */
+    const cartKey = getCartKey();
+    const cartObj = JSON.parse(localStorage.getItem(cartKey) || "{}");
+    let cartItems = Object.values(cartObj);
+
+    const cartCountEl = document.getElementById("cartCount");
+    cartCountEl.textContent = cartItems.reduce((s, i) => s + i.qty, 0);
+
+
+    /* ============================
+       2. TÍNH TỔNG TIỀN
+    ============================ */
+    function calcTotal() {
+        return cartItems.reduce((s, it) => s + it.price * it.qty, 0);
+    }
+
+    const total = calcTotal();
+    document.getElementById("totalPrice").textContent = total.toLocaleString("vi-VN") + " đ";
+    document.getElementById("qrAmount").textContent = total.toLocaleString("vi-VN") + " đ";
+
+
+    /* ============================
+       3.5. XỬ LÝ PHƯƠNG THỨC THANH TOÁN
+    ============================ */
+const methodSelect = document.getElementById("method");
+const qrSection = document.getElementById("qrSection");
+const qrImage = document.getElementById("qrImage");
+const bankInfo = document.getElementById("bankInfo");
+const paymentTitle = document.getElementById("paymentTitle");
+
+methodSelect.addEventListener("change", () => {
+
+    qrSection.classList.add("d-none");
+    qrImage.classList.add("d-none");
+    bankInfo.classList.add("d-none");
+
+    if (methodSelect.value === "qr") {
+    qrSection.classList.remove("d-none");
+    qrImage.classList.remove("d-none");
+    bankInfo.classList.add("d-none");
+
+    paymentTitle.textContent = "Quét mã QR để thanh toán";
+
+    const amount = total;
+    const bankId = "MB";                 // Vietcombank
+    const accountNo = "0960007608888";        // Số TK của bạn
+    const accountName = "SON TRUNG NGUYEN";    // Chủ TK
+    const addInfo = "ITSTORE";
+
+    const vietqrUrl = `https://img.vietqr.io/image/${bankId}-${accountNo}-qr_only.png?amount=${amount}&addInfo=${encodeURIComponent(addInfo)}&accountName=${encodeURIComponent(accountName)}`;
+
+    qrImage.src = vietqrUrl;
+}
+
+
+    if (methodSelect.value === "bank") {
+        qrSection.classList.remove("d-none");
+        bankInfo.classList.remove("d-none");
+        paymentTitle.textContent = "Thông tin chuyển khoản ngân hàng";
+    }
+});
+
+    /* ============================
+       HIỂN THỊ SẢN PHẨM THANH TOÁN
+    ============================ */
+    const cartList = document.getElementById("cartList");
+
+    if (cartItems.length === 0) {
+        cartList.innerHTML = `<div class="alert alert-warning">Giỏ hàng trống!</div>`;
+    } else {
+        let html = `<ul class="list-group mb-3">`;
+
+        cartItems.forEach(item => {
+            html += `
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>${item.name} × ${item.qty}</span>
+                    <strong>${(item.price * item.qty).toLocaleString("vi-VN")} đ</strong>
+                </li>
+            `;
+        });
+
+        html += `
+            <li class="list-group-item d-flex justify-content-between">
+                <b>Tổng thanh toán:</b>
+                <b>${total.toLocaleString("vi-VN")} đ</b>
+            </li>
+        </ul>`;
+
+        cartList.innerHTML = html;
+    }
+
+
+
+    /* ============================
+       4. LƯU KHÁCH HÀNG
+    ============================ */
+    function saveCustomer(data) {
+    const email = localStorage.getItem("it_current");
+    if (!email) return;
+
+    const users = JSON.parse(localStorage.getItem("it_users") || "{}");
+
+    if (!users[email]) {
+        users[email] = {
+            password: "",
+            avatar: ""
+        };
+    }
+
+    // ✅ CHỈ GHI ĐÈ KHI CÓ DỮ LIỆU
+    if (data.name) users[email].name = data.name;
+    if (data.phone) users[email].phone = data.phone;
+    if (data.address) users[email].address = data.address;
+
+    localStorage.setItem("it_users", JSON.stringify(users));
+}
+
+
+
+    /* ============================
+       5. LƯU ĐƠN HÀNG
+    ============================ */
+    function saveOrder(data) {
+
+    // TRỪ TỒN KHO
+    let products = JSON.parse(localStorage.getItem("productsData")) || [];
+
+    cartItems.forEach(item => {
+        const p = products.find(pr => pr.id === item.id);
+        if (p) {
+            p.stock = Math.max(0, p.stock - item.qty);
+        }
+    });
+
+    localStorage.setItem("productsData", JSON.stringify(products));
+
+    // LƯU ĐƠN HÀNG
+    let orders = JSON.parse(localStorage.getItem("orders_admin") || "[]");
+
+    orders.push({
+        id: "DH" + Date.now(),
+        customer: data.name,
+        email: localStorage.getItem("it_current") || "",
+        phone: data.phone,
+        address: data.address,
+        payment: data.method,
+        total: total,
+        status: "Chờ xử lý",
+        date: new Date().toLocaleString(),
+        items: cartItems
+    });
+
+    localStorage.setItem("orders_admin", JSON.stringify(orders));
+}
+
+
+    /* ============================
+       6. XÓA GIỎ HÀNG WEBSITE
+    ============================ */
+    function clearCart() {
+        const cartKey = getCartKey();
+        localStorage.setItem(cartKey, JSON.stringify({}));
+    }
+
+
+    /* ============================
+       7. SUBMIT FORM
+    ============================ */
+    const form = document.getElementById("checkoutForm");
+
+    form.addEventListener("submit", e => {
+        e.preventDefault();
+
+        if (!form.checkValidity()) {
+            form.classList.add("was-validated");
+            return;
+        }
+
+        const data = {
+            name: document.getElementById("name").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            address: document.getElementById("address").value.trim(),
+            method: document.getElementById("method").value
+        };
+
+        if (!/^0[0-9]{9}$/.test(data.phone)) {
+            alert("Số điện thoại phải gồm 10 số và bắt đầu bằng 0!");
+            return;
+        }
+
+        if (cartItems.length === 0) {
+            alert("Giỏ hàng trống!");
+            return;
+        }
+
+        const products = JSON.parse(localStorage.getItem("productsData")) || [];
+
+        for (let item of cartItems) {
+        const p = products.find(pr => pr.id === item.id);
+        if (!p) {
+        alert("Sản phẩm không tồn tại!");
+        return;
+        }
+        if (item.qty > p.stock) {
+        alert(`Sản phẩm "${item.name}" không đủ tồn kho!`);
+        return;
+        }
+    }
+
+        saveCustomer(data.name);
+        saveOrder(data);
+        clearCart();
+
+        alert("Đặt hàng thành công!");
+        window.location.href = "index.html";
+    });
+
+})();
+</script>
+</body>
+</html> 

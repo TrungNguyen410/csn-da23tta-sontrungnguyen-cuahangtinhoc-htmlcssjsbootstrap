@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tài khoản của tôi - IT Store</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+    <div class="container">
+        <img src="images/logo.png" alt="logo">
+        <span class="navbar-brand">IT Store</span>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#mainNav" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div id="mainNav" class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+            </ul>
+
+            <form class="d-flex me-3" onsubmit="return false;">
+                <input id="navSearch" type="search" class="form-control me-2"
+                       placeholder="Tìm sản phẩm...">
+            </form>
+
+            <div class="d-flex align-items-center">
+                <div id="authSection" class="d-flex align-items-center me-2"></div>
+
+                <a class="btn btn-primary" href="cart.html">
+                    Giỏ hàng ( <span id="cartCount">0</span> )
+                </a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<div class="container my-5">
+    <h3 class="fw-bold mb-4">👤 Thông tin tài khoản</h3>
+
+    <div class="row g-4">
+
+        <!-- LEFT MENU -->
+        <div class="col-md-4">
+            <div class="bg-white p-3 shadow-sm rounded">
+
+                <div class="text-center mb-3">
+                    <img id="avatarImg" src="images/default-avatar.png"
+                         class="rounded-circle border" width="120" height="120">
+                    <h6 class="mt-2" id="userName"></h6>
+                    <small id="userEmail" class="text-muted"></small>
+                </div>
+
+                <input type="file" id="avatarUpload" class="form-control mb-2">
+                <button class="btn btn-outline-primary w-100 mb-3" id="btnChangeAvatar">
+                    Cập nhật ảnh đại diện
+                </button>
+
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item active menu-item" data-target="orders">📦 Quản lý đơn hàng</li>
+                    <li class="list-group-item menu-item" data-target="profile">👤 Thông tin cá nhân</li>
+                    <li class="list-group-item menu-item" data-target="password">🔐 Đổi mật khẩu</li>
+                    <li class="list-group-item text-danger" id="btnLogout">🚪 Đăng xuất</li>
+                </ul>
+
+            </div>
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="col-md-8">
+
+            <!-- ORDERS -->
+            <div id="section-orders" class="user-section bg-white p-4 shadow-sm rounded mb-4">
+                <h5 class="fw-bold mb-3">📦 Quản lý đơn hàng</h5>
+
+                <div class="btn-group mb-3">
+                    <button class="btn btn-primary btn-sm" id="btnAll">Tất cả</button>
+                    <button class="btn btn-outline-primary btn-sm" id="btnPending">Chờ xác nhận</button>
+                    <button class="btn btn-outline-primary btn-sm" id="btnConfirmed">Đã xác nhận</button>
+                    <button class="btn btn-outline-primary btn-sm" id="btnShipping">Đang giao</button>
+                    <button class="btn btn-outline-primary btn-sm" id="btnDone">Hoàn tất</button>
+                    <button class="btn btn-outline-danger btn-sm" id="btnCancel">Đã huỷ</button>
+                </div>  
+
+                <div id="orderList"></div>
+            </div>
+
+            <!-- PROFILE -->
+            <div id="section-profile" class="user-section bg-white p-4 shadow-sm rounded mb-4 d-none">
+                <h5 class="fw-bold mb-3">👤 Cập nhật thông tin</h5>
+                <div class="mb-3">
+                    <label for="infoName" class="form-label">Họ và tên</label>
+                    <input type="text" id="infoName" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label for="infoPhone" class="form-label">Số điện thoại</label>
+                    <input type="tel" id="infoPhone" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label for="infoAddress" class="form-label">Địa chỉ</label>
+                    <input type="text" id="infoAddress" class="form-control">
+                </div>
+                <button class="btn btn-success" id="btnSaveInfo">Lưu thay đổi</button>
+            </div>
+
+            <!-- PASSWORD -->
+            <div id="section-password" class="user-section bg-white p-4 shadow-sm rounded d-none">
+                <h5 class="fw-bold mb-3">🔐 Đổi mật khẩu</h5>
+                <div class="mb-3">
+                    <input type="password" id="oldPass" class="form-control" placeholder="Mật khẩu cũ" required>
+                </div>
+                <div class="mb-3">
+                    <input type="password" id="newPass" class="form-control" placeholder="Mật khẩu mới" required>
+                </div>
+                <div class="mb-3">
+                    <input type="password" id="confirmPass" class="form-control" placeholder="Xác nhận mật khẩu mới" required>
+                </div>
+                <button class="btn btn-warning" id="btnChangePass">Đổi mật khẩu</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+    <footer class="mt-5 pt-4 pb-3 bg-dark text-light"> 
+    <div class="container">
+        <div class="row">
+
+            <!-- GIỚI THIỆU -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">IT Store</h5>
+                <p>
+                    IT Store là cửa hàng chuyên cung cấp laptop, PC, linh kiện và phụ kiện công nghệ
+                    uy tín - chất lượng - giá tốt. Cam kết sản phẩm chính hãng 100%.
+                </p>
+            </div>
+
+            <!-- LIÊN HỆ -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">Liên hệ</h5>
+                <p class="mb-1"><strong>Địa chỉ:</strong> đường Trần Văn Giàu, Phường 5, Trà Vinh, Việt Nam</p>
+                <p class="mb-1"><strong>Điện thoại:</strong> 0918 550 811</p>
+                <p class="mb-1"><strong>Email:</strong> itstore@gmail.com</p>
+
+                <div class="mt-2 d-flex gap-3">
+                    <a href="https://www.facebook.com/trung.nguyen.592626" class="text-light fs-4"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.youtube.com/@nguyentrung813" class="text-light fs-4"><i class="bi bi-youtube"></i></a>
+                    <a href="https://www.instagram.com/strnguyen40/" class="text-light fs-4"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- CHÍNH SÁCH -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">Hỗ trợ khách hàng</h5>
+                <ul class="list-unstyled">
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalBaoHanh">Chính sách bảo hành</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalDoiTra">Chính sách đổi trả</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalGiaoHang">Chính sách giao hàng</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalThanhToan">Hướng dẫn thanh toán</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalFAQ">Câu hỏi thường gặp (FAQ)</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary">
+    </div>
+</footer>
+
+<!-- Modal Chính sách bảo hành -->
+<div class="modal fade" id="modalBaoHanh" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách bảo hành</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Sản phẩm chính hãng 100%, bảo hành theo tiêu chuẩn nhà sản xuất.</p>
+        <p>• Thời gian bảo hành: Laptop (12-24 tháng), Linh kiện (12 tháng), Phụ kiện (6-12 tháng).</p>
+        <p>• Không bảo hành: rơi vỡ, vào nước, cháy nổ, tự ý sửa chữa.</p>
+        <p>• Thời gian xử lý bảo hành: 3-14 ngày.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Chính sách đổi trả -->
+<div class="modal fade" id="modalDoiTra" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách đổi trả</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Đổi trả trong vòng 7 ngày kể từ ngày mua.</p>
+        <p>• Sản phẩm còn nguyên hộp, tem và phụ kiện.</p>
+        <p>• Không đổi trả nếu sản phẩm trầy xước, móp méo, hư hỏng do người dùng.</p>
+        <p>• Quy trình: kiểm tra - xác nhận - đổi sản phẩm hoặc hoàn tiền.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Chính sách giao hàng -->
+<div class="modal fade" id="modalGiaoHang" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách giao hàng</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Giao hàng toàn quốc.</p>
+        <p>• Thời gian: Nội thành (1-2 ngày), ngoại tỉnh (2-5 ngày).</p>
+        <p>• Miễn phí giao hàng với đơn từ 500.000đ.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Hướng dẫn thanh toán -->
+<div class="modal fade" id="modalThanhToan" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Hướng dẫn thanh toán</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Thanh toán khi nhận hàng (COD).</p>
+        <p>• Chuyển khoản ngân hàng.</p>
+        <p>• Thanh toán qua ví điện tử (Momo, ZaloPay).</p>
+        <p>• Thanh toán bằng thẻ VISA/MasterCard.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal FAQ -->
+<div class="modal fade" id="modalFAQ" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Câu hỏi thường gặp (FAQ)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>1. Có được kiểm tra hàng trước khi nhận không?</strong><br>Có.</p>
+        <p><strong>2. Sản phẩm có chính hãng không?</strong><br>100% chính hãng.</p>
+        <p><strong>3. Bảo hành ở đâu?</strong><br>Tại hãng hoặc tại IT Store.</p>
+        <p><strong>4. Làm sao để đặt hàng?</strong><br>Thêm sản phẩm vào giỏ và thanh toán.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS (bắt buộc để modal hoạt động) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+ <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<script>
+/* ================= USER LOAD ================= */
+const currentEmail = localStorage.getItem("it_current");
+if (!currentEmail) location.href = "login.html";
+
+const users = JSON.parse(localStorage.getItem("it_users") || "{}");
+const user = users[currentEmail];
+
+// Nếu user cũ là string (password), convert to object
+if (typeof user === "string") {
+    users[currentEmail] = {
+        password: user,
+        name: currentEmail.split("@")[0],
+        phone: "",
+        address: "",
+        avatar: ""
+    };
+    localStorage.setItem("it_users", JSON.stringify(users));
+}
+
+// FIX USER NAME
+const displayName = user.name || user.username || currentEmail.split("@")[0];
+
+// Không cần set innerHTML nữa vì js/main.js sẽ handle
+// document.getElementById("navbarUser").innerHTML = `...`;
+document.getElementById("userName").innerText = displayName;
+document.getElementById("userEmail").innerText = currentEmail;
+document.getElementById("avatarImg").src = user.avatar || "https://via.placeholder.com/120x120?text=Avatar";
+const infoName = document.getElementById("infoName");
+const infoPhone = document.getElementById("infoPhone");
+const infoAddress = document.getElementById("infoAddress");
+infoName.value = displayName;
+infoPhone.value = user.phone || "";
+infoAddress.value = user.address || "";
+
+
+/* ================= MENU ================= */
+document.querySelectorAll(".menu-item").forEach(item => {
+    item.onclick = function () {
+        document.querySelectorAll(".menu-item").forEach(i => i.classList.remove("active"));
+        document.querySelectorAll(".user-section").forEach(s => s.classList.add("d-none"));
+        this.classList.add("active");
+        document.getElementById("section-" + this.dataset.target).classList.remove("d-none");
+    }
+});
+
+/* ================= FILTER BUTTONS ================= */
+document.getElementById("btnAll").addEventListener("click", () => filterOrders("all"));
+document.getElementById("btnPending").addEventListener("click", () => filterOrders("Chờ xử lý"));
+document.getElementById("btnConfirmed").addEventListener("click", () => filterOrders("Đã xác nhận"));
+document.getElementById("btnShipping").addEventListener("click", () => filterOrders("Đang giao hàng"));
+document.getElementById("btnDone").addEventListener("click", () => filterOrders("Hoàn tất"));
+document.getElementById("btnCancel").addEventListener("click", () => filterOrders("Đã huỷ"));
+
+/* ================= SAVE INFO ================= */
+const btnSaveInfo = document.getElementById("btnSaveInfo");
+btnSaveInfo.onclick = () => {
+    user.name = infoName.value.trim();
+    user.phone = infoPhone.value.trim();
+    user.address = infoAddress.value.trim();
+
+    // ✅ Lưu lại user
+    users[currentEmail] = user;
+    localStorage.setItem("it_users", JSON.stringify(users));
+
+    alert("Cập nhật thông tin thành công");
+    location.reload();
+};
+
+
+/* ================= PASSWORD ================= */
+const btnChangePass = document.getElementById("btnChangePass");
+const oldPass = document.getElementById("oldPass");
+const newPass = document.getElementById("newPass");
+const confirmPass = document.getElementById("confirmPass");
+btnChangePass.onclick = () => {
+    const old = oldPass.value.trim();
+    const newP = newPass.value.trim();
+    const confirm = confirmPass.value.trim();
+
+    if (!old || !newP || !confirm) {
+        alert("Vui lòng nhập đầy đủ thông tin");
+        return;
+    }
+
+    if (user.password !== old) {
+        alert("Mật khẩu cũ không đúng");
+        return;
+    }
+
+    if (newP !== confirm) {
+        alert("Mật khẩu mới và xác nhận không khớp");
+        return;
+    }
+
+    if (newP === old) {
+        alert("Mật khẩu mới phải khác mật khẩu cũ");
+        return;
+    }
+
+    user.password = newP;
+    localStorage.setItem("it_users", JSON.stringify(users));
+    alert("Đổi mật khẩu thành công. Vui lòng đăng nhập lại.");
+    localStorage.removeItem("it_current");
+    location.href = "login.html";
+};
+
+/* ================= AVATAR ================= */
+const btnChangeAvatar = document.getElementById("btnChangeAvatar");
+const avatarUpload = document.getElementById("avatarUpload");
+btnChangeAvatar.onclick = () => {
+    const file = avatarUpload.files[0];
+    if (!file) return alert("Chọn ảnh");
+    const r = new FileReader();
+    r.onload = e => {
+        user.avatar = e.target.result;
+        localStorage.setItem("it_users", JSON.stringify(users));
+        location.reload();
+    };
+    r.readAsDataURL(file);
+};
+
+/* ================= ORDERS ================= */
+const allOrders = JSON.parse(localStorage.getItem("orders_admin") || "[]");
+let userOrders = allOrders.filter(o => o.email === currentEmail);
+function filterOrders(status) {
+    let list = userOrders;
+
+    if (status !== "all") {
+        list = list.filter(o => o.status === status);
+    }
+
+    if (!list.length) {
+        orderList.innerHTML = `<p class="text-muted fst-italic">Không có đơn hàng</p>`;
+        return;
+    }
+
+    orderList.innerHTML = list.map(o => `
+        <div class="border rounded p-3 mb-3">
+            <div class="d-flex justify-content-between">
+                <strong>Đơn #${o.id}</strong>
+                <span class="badge ${getStatusClass(o.status)}">
+    ${convertStatus(o.status)}
+</span>
+
+            </div>
+            <p class="mb-1">Ngày đặt: ${o.date}</p>
+            <p class="mb-1">Tổng tiền: <b>${Number(o.total).toLocaleString("vi-VN")} VNĐ</b></p>
+            <p class="mb-2"><strong>Sản phẩm:</strong></p>
+            <ul class="list-unstyled ms-3">
+                ${o.items.map(item => `<li>${item.name} × ${item.qty} - ${Number(item.price * item.qty).toLocaleString("vi-VN")} VNĐ</li>`).join("")}
+            </ul>
+            <p class="mb-1">Địa chỉ: ${o.address}</p>
+            <p class="mb-1">Thanh toán: ${o.payment === "cod" ? "COD" : o.payment}</p>
+           ${o.status === "Chờ xử lý" 
+    ? `<button class="btn btn-outline-danger btn-sm mt-2" onclick="cancelOrder('${o.id}')">
+         Huỷ đơn
+       </button>` 
+    : ""}
+
+        </div>
+    `).join("");
+}
+
+function convertStatus(st) {
+    switch (st) {
+        case "Chờ xử lý": return "Chờ xác nhận";
+        case "Đã xác nhận": return "Đã xác nhận";
+        case "Đang giao hàng": return "Đang giao";
+        case "Hoàn tất": return "Hoàn tất";
+        case "Đã huỷ": return "Đã huỷ";
+        default: return st;
+    }
+}
+
+function cancelOrder(orderId) {
+    if (! confirm("Bạn có chắc chắn muốn huỷ đơn hàng này không?")) return;
+
+    let orders = JSON.parse(localStorage.getItem("orders_admin") || "[]");
+    const index = orders.findIndex(o => o.id == orderId && o.email === currentEmail);
+
+    if (index === -1) {
+        alert("Không tìm thấy đơn hàng");
+        return;
+    }
+
+    if (orders[index].status !== "Chờ xử lý") {
+        alert("Chỉ có thể huỷ đơn đang chờ xử lý");
+        return;
+    }
+
+    orders[index].status = "Đã huỷ";
+    localStorage.setItem("orders_admin", JSON.stringify(orders));
+
+    alert("Huỷ đơn hàng thành công");
+    userOrders = orders.filter(o => o. email === currentEmail);
+    filterOrders("all");
+}
+
+
+filterOrders("all");
+
+/* ================= RELOAD ON FOCUS ================= */
+window.addEventListener('focus', () => {
+    const allOrders = JSON.parse(localStorage.getItem("orders_admin") || "[]");
+    userOrders = allOrders.filter(o => o.email === currentEmail);
+    filterOrders("all");
+});
+
+
+/* ================= LOGOUT ================= */
+const btnLogout = document.getElementById("btnLogout");
+btnLogout.onclick = () => {
+    if (confirm("Bạn có chắc muốn đăng xuất?")) {
+        // Xóa giỏ hàng của user
+        const cartKey = 'cart_' + currentEmail;
+        localStorage.removeItem(cartKey);
+        localStorage.removeItem("it_current");
+        location.href = "index.html";
+    }
+};
+
+// Gọi lại handleAuthNavbar để cập nhật navbar
+handleAuthNavbar();
+
+
+function getStatusClass(status) {
+    switch (status) {
+        case "Chờ xử lý": return "bg-warning text-dark";
+        case "Đã xác nhận": return "bg-primary";
+        case "Đang giao hàng": return "bg-info text-dark";
+        case "Hoàn tất": return "bg-success";
+        case "Đã huỷ": return "bg-danger";
+        default: return "bg-secondary";
+    }
+}
+
+</script>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,412 @@
+
+:root {
+    --brand: #ff6b35;
+    --brand-dark: #e55a28;
+    --text-dark: #2d3436;
+    --bg-light: #f8f9fa;
+    --border-light: #e0e0e0;
+}
+/* Reset & body */
+body {
+    background: #fef5f2;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    margin: 0;
+}
+
+/* Navbar */
+.navbar {
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(255, 87, 34, 0.15);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+.navbar-brand {
+    font-weight: 700;
+    color: var(--brand) !important;
+}
+.navbar img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+.navbar .nav-link.active,
+.navbar .nav-link:hover {
+    font-weight: 600;
+    color: var(--brand) !important;
+}
+
+/* Hero section */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(90deg, rgba(255,87,34,0.10), rgba(255,87,34,0.05));
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 10px rgba(255, 87, 34, 0.12);
+}
+.hero img {
+    width: 320px;
+    border-radius: 8px;
+}
+
+/* Product Cards */
+.product-card {
+    border-radius: 12px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    border: 1px solid rgba(255,87,34,0.15);
+}
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(255,87,34,0.25);
+}
+.card-img-top {
+    height: 170px;
+    object-fit: contain;
+    background: #fff;
+    padding: 10px;
+}
+.price {
+    font-weight: 700;
+    color: var(--brand);
+}
+
+/* Cart Page */
+#cartItems .d-flex {
+    gap: 0.75rem;
+    padding: 0.5rem;
+    background: #fff;
+    border-radius: 8px;
+    border-left: 4px solid var(--brand);
+}
+#cartItems img {
+    width: 100px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Forms */
+input.form-control,
+textarea.form-control,
+select.form-select {
+    border-radius: 6px;
+    border: 1px solid rgba(255,87,34,0.4);
+}
+textarea.form-control {
+    resize: none;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--brand);
+    border-color: var(--brand);
+}
+.btn-primary:hover {
+    opacity: 0.9;
+}
+.btn-outline-primary {
+    color: var(--brand);
+    border-color: var(--brand);
+}
+.btn-outline-primary:hover {
+    background-color: var(--brand);
+    color: #fff;
+}
+.btn-sm {
+    font-size: 0.875rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Sticky filter (Products page) */
+.filter-box {
+    position: sticky;
+    top: 20px;
+    z-index: 5;
+    border-left: 4px solid var(--brand);
+}
+
+/* Price range */
+.price-range-label {
+    font-weight: 600;
+    color: var(--brand);
+}
+
+/* Search suggestion box */
+#search-suggestions-box {
+    position: absolute;
+    background: #fff;
+    border: 1px solid rgba(255,87,34,0.4);
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(255,87,34,0.12);
+    z-index: 9999;
+    max-height: 220px;
+    overflow-y: auto;
+    display: none;
+    min-width: 200px;
+}
+#search-suggestions-box .suggestion-item:hover {
+    background: rgba(255,87,34,0.08);
+}
+
+/* Footer mới dạng website thật */
+footer.bg-dark {
+    background: #1a1a1a !important;
+    color: #f1f1f1 !important;
+    padding-top: 40px;
+    padding-bottom: 30px;
+    margin-top: 40px;
+    border-top: 4px solid var(--brand);
+}
+
+footer.bg-dark h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--brand);
+}
+
+footer.bg-dark p,
+footer.bg-dark a {
+    color: #dcdcdc;
+    font-size: 0.95rem;
+}
+
+footer.bg-dark a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+}
+
+footer.bg-dark hr {
+    border-color: #ff572255;
+}
+
+footer .social-icons a {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-right: 14px;
+    transition: 0.2s ease;
+}
+
+footer .social-icons a:hover {
+    color: var(--brand);
+    transform: translateY(-3px);
+}
+
+/* ========================================= */
+/*            ADMIN DASHBOARD FIX             */
+/*    Tương thích hoàn toàn với website       */
+/* ========================================= */
+
+:root {
+    --admin-bg: #f4f6fa;
+    --admin-dark: #1e1e2d;
+    --admin-primary: var(--brand); /* dùng màu cam website */
+}
+
+/* BODY ADMIN */
+.admin-body {
+    background: var(--admin-bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: var(--admin-dark);
+    color: #fff;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 25px 12px;
+    display: flex;
+    flex-direction: column;
+    z-index: 1100;
+    transition: transform .25s ease;
+}
+
+.sidebar-header img {
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+/* MENU ITEMS */
+.sidebar-menu {
+    margin-top: 25px;
+}
+.sidebar-item {
+    margin-bottom: 8px;
+}
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    color: #dcdcdc;
+    border-radius: 10px;
+    font-size: 15px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+.sidebar-link i {
+    font-size: 18px;
+    width: 24px;
+}
+.sidebar-item.active .sidebar-link,
+.sidebar-link:hover {
+    background: rgba(255, 87, 34, 0.2);
+    color: var(--admin-primary);
+}
+
+/* FOOTER */
+.sidebar-footer .btn {
+    font-weight: 600;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 250px;
+    padding: 32px;
+    width: calc(100% - 250px);
+    transition: margin-left .25s ease;
+}
+
+/* SECTION ACTIVE CONTROL */
+.section { display: none; }
+.section.active { display: block; }
+
+/* CARDS */
+.stats-card {
+    border: none !important;
+    transition: 0.2s ease;
+}
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* TABLE FIX */
+.table thead {
+    background-color: var(--admin-primary) !important;
+    color: white;
+}
+.table-hover tbody tr:hover {
+    background: #fff2eb !important;
+}
+
+/* MOBILE MENU */
+.menu-toggle {
+    border: none;
+}
+.sidebar.active {
+    transform: translateX(0);
+}
+@media (max-width: 991px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 240px;
+    }
+    .main-content {
+        margin-left: 0 !important;
+        width: 100%;
+    }
+}
+
+
+
+/* =============================== */
+/* 🚀 SLIDER TRANG CHỦ */
+/* =============================== */
+
+#topBanner {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+}
+
+.banner-slide {
+    display: none;
+    width: 100%;
+}
+
+.banner-slide img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Nút điều hướng */
+.banner-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffffffcc;
+    border: none;
+    padding: 12px 18px;
+    font-size: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.banner-nav:hover {
+    background: white;
+}
+
+.banner-nav.left {
+    left: 10px;
+}
+
+.banner-nav.right {
+    right: 10px;
+}
+
+/* Dots */
+.banner-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.banner-dots span {
+    width: 12px;
+    height: 12px;
+    background: #ffffffa6;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.banner-dots .active {
+    background: white;
+}
+
+/* ===== FIX FOOTER LUÔN Ở CUỐI TRANG ===== */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Nội dung chính */
+main {
+    flex: 1;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+}

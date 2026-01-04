@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liên hệ - IT Store</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg-light">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+        <div class="container">
+            <img src="images/logo.png" alt="logo">
+            <span class="navbar-brand">IT Store</span>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Đóng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Liên hệ</a></li>
+                </ul>
+
+                <form class="d-flex me-3" onsubmit="return false;">
+                    <input class="form-control me-2" id="navSearch" placeholder="Tìm sản phẩm..." type="search" />
+                </form>
+
+                <div class="d-flex align-items-center">
+                    <div id="authSection" class="d-flex align-items-center me-2"></div>
+                    <a href="cart.html" class="btn btn-primary">
+                        Giỏ hàng (<span id="cartCount">0</span>)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTACT CONTENT -->
+    <div class="container my-5">
+
+        <div class="row g-4">
+
+            <!-- LEFT COLUMN – CONTACT INFO -->
+            <div class="col-lg-4">
+                <div class="p-4 bg-white shadow-sm rounded">
+
+                    <h4 class="fw-bold mb-4">📌 Thông tin liên hệ</h4>
+
+                    <!-- Địa chỉ -->
+                    <div class="d-flex mb-4">
+                        <div class="me-3">
+                            <span class="rounded-circle bg-primary text-white p-3">
+                                📍
+                            </span>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold">Địa chỉ</h6>
+                            <p>đường Trần Văn Giàu, Phường 5, Trà Vinh, Việt Nam</p>
+                        </div>
+                    </div>
+
+                    <!-- Điện thoại -->
+                    <div class="d-flex mb-4">
+                        <div class="me-3">
+                            <span class="rounded-circle bg-success text-white p-3">
+                                📞
+                            </span>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold">Điện thoại</h6>
+                            <p>Hotline: 1800.6789<br>Hỗ trợ: 0918.550.811</p>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="d-flex mb-4">
+                        <div class="me-3">
+                            <span class="rounded-circle bg-danger text-white p-3">
+                                ✉️
+                            </span>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold">Email</h6>
+                            <p>
+                                <a href="#">itstore@gmail.com</a><br>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Giờ làm việc -->
+                    <div class="d-flex mb-4">
+                        <div class="me-3">
+                            <span class="rounded-circle bg-info text-white p-3">
+                                ⏰
+                            </span>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold">Giờ làm việc</h6>
+                            <p>
+                                Thứ 2 - Thứ 7: 8:00 - 22:00<br>
+                                Chủ nhật: 8:00 - 21:00
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Social -->
+                    <div class="mt-4">
+                        <h6 class="fw-bold mb-3">Kết nối với chúng tôi</h6>
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-primary" href="https://www.facebook.com/trung.nguyen.592626">Facebook</a>
+                            <a class="btn btn-danger" href="https://www.instagram.com/strnguyen40/">Instagram</a>
+                            <a class="btn btn-dark" href="https://www.youtube.com/@nguyentrung813">YouTube</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN – CONTACT FORM -->
+            <div class="col-lg-8">
+                <div class="p-4 bg-white shadow-sm rounded">
+
+                    <h4 class="fw-bold mb-4">📨 Gửi tin nhắn cho chúng tôi</h4>
+
+                    <form id="contactForm" class=" row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Họ và tên *</label>
+                        <input type="text" class="form-control" required placeholder="Nhập họ và tên">
+                    </div>
+
+
+                        <div class="col-md-6">
+                            <label class="form-label">Số điện thoại *</label>
+                            <input type="text" class="form-control" required placeholder="Nhập số điện thoại"pattern="0[0-9]{9}"title="Số điện thoại phải gồm 10 số và bắt đầu bằng 0"
+>
+
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-control" required placeholder="Nhập email">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Chủ đề</label>
+                            <select class="form-select" aria-label="Yêu cầu">
+                                <option>Hỗ trợ kỹ thuật</option>
+                                <option>Bảo hành</option>
+                                <option>Góp ý dịch vụ</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Nội dung *</label>
+                            <textarea class="form-control" rows="5" required placeholder="Nhập nội dung tại đây"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" required placeholder="Đồng ý tích">
+                                <label class="form-check-label">
+                                    Tôi đồng ý với <a href="#">điều khoản sử dụng</a> và <a href="#">chính sách bảo mật</a>.
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 d-flex gap-3">
+                            <button type="submit" class="btn btn-primary px-4">📨 Gửi tin nhắn</button>
+                            <button type="reset" class="btn btn-secondary px-4">↺ Làm mới</button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MAP -->
+        <div class="mt-5 shadow-sm bg-white p-3 rounded">
+            <h4 class="fw-bold">📍 Vị trí cửa hàng</h4>
+            <div class="mt-3">
+                <iframe style="border:0; width: 100%; height: 450px;" loading="lazy" allowfullscreen
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d347.37126500872336!2d106.34823095613997!3d9.929191704588762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31a019bdf284ce85%3A0x744fb412ab6e23b0!2sC%C3%A1%20Coffee!5e0!3m2!1svi!2s!4v1767354179438!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+<!-- FOOTER -->
+<footer class="mt-5 pt-4 pb-3 bg-dark text-light"> 
+    <div class="container">
+        <div class="row">
+
+            <!-- GIỚI THIỆU -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">IT Store</h5>
+                <p>
+                    IT Store là cửa hàng chuyên cung cấp laptop, PC, linh kiện và phụ kiện công nghệ
+                    uy tín - chất lượng - giá tốt. Cam kết sản phẩm chính hãng 100%.
+                </p>
+            </div>
+
+            <!-- LIÊN HỆ -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">Liên hệ</h5>
+                <p class="mb-1"><strong>Địa chỉ:</strong> đường Trần Văn Giàu, Phường 5, Trà Vinh, Việt Nam</p>
+                <p class="mb-1"><strong>Điện thoại:</strong> 0918 550 811</p>
+                <p class="mb-1"><strong>Email:</strong> itstore@gmail.com</p>
+
+                <div class="mt-2 d-flex gap-3">
+                    <a href="https://www.facebook.com/trung.nguyen.592626" class="text-light fs-4"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.youtube.com/@nguyentrung813" class="text-light fs-4"><i class="bi bi-youtube"></i></a>
+                    <a href="https://www.instagram.com/strnguyen40/" class="text-light fs-4"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- CHÍNH SÁCH -->
+            <div class="col-md-4 mb-3">
+                <h5 class="mb-3">Hỗ trợ khách hàng</h5>
+                <ul class="list-unstyled">
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalBaoHanh">Chính sách bảo hành</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalDoiTra">Chính sách đổi trả</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalGiaoHang">Chính sách giao hàng</a></li>
+                    <li><a class="text-light text-decoration-none" href="" data-bs-toggle="modal" data-bs-target="#modalThanhToan">Hướng dẫn thanh toán</a></li>
+                    <li><a class="text-light text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#modalFAQ">Câu hỏi thường gặp (FAQ)</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary">
+    </div>
+</footer>
+
+<!-- Modal Chính sách bảo hành -->
+<div class="modal fade" id="modalBaoHanh" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách bảo hành</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Sản phẩm chính hãng 100%, bảo hành theo tiêu chuẩn nhà sản xuất.</p>
+        <p>• Thời gian bảo hành: Laptop (12-24 tháng), Linh kiện (12 tháng), Phụ kiện (6-12 tháng).</p>
+        <p>• Không bảo hành: rơi vỡ, vào nước, cháy nổ, tự ý sửa chữa.</p>
+        <p>• Thời gian xử lý bảo hành: 3-14 ngày.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Chính sách đổi trả -->
+<div class="modal fade" id="modalDoiTra" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách đổi trả</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Đổi trả trong vòng 7 ngày kể từ ngày mua.</p>
+        <p>• Sản phẩm còn nguyên hộp, tem và phụ kiện.</p>
+        <p>• Không đổi trả nếu sản phẩm trầy xước, móp méo, hư hỏng do người dùng.</p>
+        <p>• Quy trình: kiểm tra - xác nhận - đổi sản phẩm hoặc hoàn tiền.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Chính sách giao hàng -->
+<div class="modal fade" id="modalGiaoHang" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chính sách giao hàng</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Giao hàng toàn quốc.</p>
+        <p>• Thời gian: Nội thành (1-2 ngày), ngoại tỉnh (2-5 ngày).</p>
+        <p>• Miễn phí giao hàng với đơn từ 500.000đ.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Hướng dẫn thanh toán -->
+<div class="modal fade" id="modalThanhToan" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Hướng dẫn thanh toán</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>• Thanh toán khi nhận hàng (COD).</p>
+        <p>• Chuyển khoản ngân hàng.</p>
+        <p>• Thanh toán qua ví điện tử (Momo, ZaloPay).</p>
+        <p>• Thanh toán bằng thẻ VISA/MasterCard.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal FAQ -->
+<div class="modal fade" id="modalFAQ" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Câu hỏi thường gặp (FAQ)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>1. Có được kiểm tra hàng trước khi nhận không?</strong><br>Có.</p>
+        <p><strong>2. Sản phẩm có chính hãng không?</strong><br>100% chính hãng.</p>
+        <p><strong>3. Bảo hành ở đâu?</strong><br>Tại hãng hoặc tại IT Store.</p>
+        <p><strong>4. Làm sao để đặt hàng?</strong><br>Thêm sản phẩm vào giỏ và thanh toán.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("contactForm");
+    const inputs = form.querySelectorAll("input[required], textarea[required]");
+    const checkbox = form.querySelector("input[type='checkbox']");
+    const phoneInput = form.querySelector("input[placeholder='Nhập số điện thoại']");
+
+    /* Không cho nhập chữ vào ô số điện thoại */
+    phoneInput.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "");  // chỉ cho nhập số
+    });
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        let valid = true;
+        let message = "";
+
+        // Kiểm tra input rỗng
+        inputs.forEach(input => {
+            if (input.value.trim() === "") {
+                valid = false;
+                message = "Vui lòng nhập đầy đủ thông tin!";
+            }
+        });
+
+        // Validate Email
+        const emailInput = form.querySelector("input[type='email']");
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailInput.value.trim())) {
+            valid = false;
+            message = "Email không hợp lệ!";
+        }
+
+        // Validate số điện thoại
+        const phoneRegex = /^0[0-9]{9}$/;
+        if (!phoneRegex.test(phoneInput.value.trim())) {
+            valid = false;
+            message = "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng 0!";
+        }
+
+        // Check điều khoản
+        if (!checkbox.checked) {
+            valid = false;
+            message = "Bạn cần đồng ý điều khoản trước khi gửi!";
+        }
+
+        // Báo lỗi
+        if (!valid) {
+            alert(message);
+            return;
+        }
+
+        // Thành công
+        alert("Tin nhắn của bạn đã được gửi thành công!");
+        form.reset();
+    });
+
+});
+</script>
+
+
+
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

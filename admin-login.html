@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập Quản Trị - IT Store</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-box {
+            width: 380px;
+            background: #fff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            animation: fadeIn .4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-15px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            display: block;
+            margin: 0 auto 15px;
+            width: 80px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .small-text {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <img src="images/logo.png" class="logo" alt="Logo">
+
+        <div class="title">ĐĂNG NHẬP QUẢN TRỊ</div>
+
+        <form id="adminLoginForm">
+            <div class="mb-3">
+                <label class="form-label fw-bold">Tài khoản</label>
+                <input type="text" id="adminUser" class="form-control" placeholder="Nhập tài khoản..." required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Mật khẩu</label>
+                <input type="password" id="adminPass" class="form-control" placeholder="Nhập mật khẩu..." required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Đăng nhập</button>
+        </form>
+
+        <div class="small-text">
+            © IT Store - Trang quản trị nội bộ
+        </div>
+
+    </div>
+
+    <script>
+        // Tài khoản admin mẫu – bạn có thể thay đổi
+        const ADMIN_ACCOUNT = {
+            user: "admin",
+            pass: "123456"
+        };
+
+        const form = document.getElementById("adminLoginForm");
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const user = document.getElementById("adminUser").value.trim();
+            const pass = document.getElementById("adminPass").value.trim();
+
+            if (user === ADMIN_ACCOUNT.user && pass === ADMIN_ACCOUNT.pass) {
+
+                // Lưu trạng thái đăng nhập
+                localStorage.setItem("admin_logged", "true");
+
+                alert("Đăng nhập thành công!");
+                window.location.href = "admin.html"; // chuyển đến admin
+            } 
+            else {
+                alert("Sai tài khoản hoặc mật khẩu!");
+            }
+        });
+    </script>
+
+
+</body>
+</html>
